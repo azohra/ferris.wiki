@@ -7,24 +7,31 @@ Ferris has 4 basic components
 ```Ruby
 module Ferris
   module SiteObject
-    class Google
-      base_url("https://www.google.ca")   
-      page(:home, HomePage)
-      page(:search_results, SearchResultsPage)
+    class Wikipedia
+      base_url("https://www.wikipedia.org")   
+      page(:home_page, HomePage)
+      page(:apple_page, ApplePage)
     end
   end
 end
 
 
 class HomePage < Ferris::Core
-  partial_url("/")
-  element(:search_term) { browser.text_field(id: 'q')} 
-  element(:submit_btn)  { browser.button(name: 'btnK')} 
+  partial_url           {"/"}
+  element(:search_term) { browser.text_field(id: 'searchInput')} 
+  element(:submit_btn)  { browser.button(class: 'pure-button-primary-progressive')} 
 
   def search(input)
     search_term.set input
     submit_btn.click
   end
+end
+
+class ApplePage < Ferris::Core
+  partial_url(required: true) {"/wiki/Apple"}
+  page_title( required: true) {"Apple - Wikipedia"}
+  
+  element(:article_heading, required: true) { browser.h1(id: 'firstHeading')} 
 end
 ```
 
@@ -36,9 +43,13 @@ RSpec.configure do |c|
   c.include Ferris::SiteObject
 end
 
-  c.before(:each) do
-    before_example($session)
-  end
+c.before(:each) do
+  Ferris::Browser.browser = Watir::Browser.new :chrome
+end
+
+c.after(:each) do
+  Ferris::Browser.browser.close
+end
 ```
 
 google_search.rb
@@ -46,11 +57,9 @@ google_search.rb
 describe "Google Home Page" do
 
   it 'can search' do
-    WatirDrops::PageObject.browser = Watir::Browser.new
-    login_page = LoginPage.visit
-    login_page.login(username: 'Jonny',
-                     password: 'Appleseed')
-    expect(login_page.submit_login).to not be_present
+    home_page.visit
+    home_page.search('Apple')
+    expect(apple_page.loaded?).to be_truthy
   end
 end
 ```
