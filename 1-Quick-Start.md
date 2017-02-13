@@ -1,8 +1,9 @@
-Ferris has 4 basic components
+Ferris has 5 basic components
  1. Site definitions
- 2. Region/Page definitions
- 3. Element definitions
- 4. Action methods for sites/(regions/pages)/elements
+ 2. Page definitions
+ 3. Region definitions 
+ 4. Element definitions
+ 5. Action methods for sites/regions/pages/elements
 
 ```Ruby
 module Ferris
