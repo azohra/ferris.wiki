@@ -40,8 +40,8 @@ end
 
 module Regions
   class Header < Ferris::Core
-    element(:search_term) { browser.text_field(id: 'searchInput') }
-    element(:submit_btn)  { browser.button(name: 'go') }
+    element(:search_term) { root.text_field(id: 'searchInput') }
+    element(:submit_btn)  { root.button(name: 'go') }
 
     def search(input)
       search_term.set input
