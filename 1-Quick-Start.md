@@ -8,30 +8,46 @@ Ferris has 4 basic components
 module Ferris
   module SiteObject
     class Wikipedia
-      base_url("https://www.wikipedia.org")   
-      page(:home_page, HomePage)
-      page(:apple_page, ApplePage)
+      SiteObject.configure do
+        base_url('https://en.wikipedia.org')
+
+        page(:home_page, Pages::Home)
+        page(:apple_page, Pages::Apple)
+
+        region(:header, Regions::Header) { browser.div(id: 'mw-head') }
+      end
     end
   end
 end
 
 
-class HomePage < Ferris::Core
-  partial_url           {"/"}
-  element(:search_term) { browser.text_field(id: 'searchInput')} 
-  element(:submit_btn)  { browser.button(class: 'pure-button-primary-progressive')} 
-
-  def search(input)
-    search_term.set input
-    submit_btn.click
+module Pages
+  class Home < Ferris::Core
+    partial_url { '/wiki/Main_Page' }
   end
 end
 
-class ApplePage < Ferris::Core
-  partial_url(required: true) {"/wiki/Apple"}
-  page_title( required: true) {"Apple - Wikipedia"}
-  
-  element(:article_heading, required: true) { browser.h1(id: 'firstHeading')} 
+
+module Pages
+  class Apple < Ferris::Core
+    partial_url(required: true) { '/wiki/Apple' }
+    page_title(required: true) { 'Apple - Wikipedia' }
+
+    element(:article_heading, required: true) { browser.h1(id: 'firstHeading') }
+  end
+end
+
+
+module Regions
+  class Header < Ferris::Core
+    element(:search_term) { browser.text_field(id: 'searchInput') }
+    element(:submit_btn)  { browser.button(name: 'go') }
+
+    def search(input)
+      search_term.set input
+      submit_btn.click
+    end
+  end
 end
 ```
 
@@ -57,7 +73,7 @@ wikipedia_spec.rb
 describe "Wikipedia Home Page" do
   it 'can search' do
     home_page.visit
-    home_page.search('Apple')
+    header.search('Apple')
     expect(apple_page.loaded?).to be_truthy
   end
 end
