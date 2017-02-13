@@ -54,8 +54,7 @@ end
 
 wikipedia_spec.rb
 ```Ruby
-describe "Google Home Page" do
-
+describe "Wikipedia Home Page" do
   it 'can search' do
     home_page.visit
     home_page.search('Apple')
