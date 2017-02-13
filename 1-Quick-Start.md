@@ -71,11 +71,23 @@ end
 
 wikipedia_spec.rb
 ```Ruby
-describe "Wikipedia Home Page" do
+describe 'Wikipedia' do
   it 'can search' do
+    home_page.visit
+    header.search('Apple')
+    expect(Ferris::Browser.browser.title).to eql 'Apple - Wikipedia'
+  end
+
+  it 'can check a region is present' do
+    home_page.visit
+    expect(header.present?).to be_truthy
+  end
+
+  it 'can check a page is loaded' do
     home_page.visit
     header.search('Apple')
     expect(apple_page.loaded?).to be_truthy
   end
+  
 end
 ```
