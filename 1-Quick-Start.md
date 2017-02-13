@@ -52,7 +52,7 @@ c.after(:each) do
 end
 ```
 
-google_search.rb
+wikipedia_spec.rb
 ```Ruby
 describe "Google Home Page" do
 
