@@ -34,7 +34,11 @@ end
 
 # Usage
 page = MyPage.new
-page.header.logout_btn.click
+page.header.present?          # Checks the presence of the root element used to define the region
+page.header.logout_btn.click  # Clicks element defined within the header region
+
+# Cool RSpec usage
+expect(page.header).to be_present
 ```
 
 #### Plural Regions
@@ -63,7 +67,7 @@ page.faqs.size                            # returns number of faqs which exist i
 page.faqs.each {|faq| puts faq.question } # outputs question for each faq
 page.faqs.map(&:present?).all?            # returns true if all faqs are visible
 
-# Very cool RSpec usage
+# Cool RSpec usage
 expect(page.faqs).to all(have_a_question)
 expect(page.faqs).to all(have_an_answer)
 ```
