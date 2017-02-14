@@ -1,9 +1,4 @@
-Ferris has 5 basic components
- 1. Site definitions
- 2. Page definitions
- 3. Region definitions 
- 4. Element definitions
- 5. Action methods for sites/regions/pages/elements
+Below is a real world example showing off SiteObjects, PageObjects, and RegionObjects, along with lots of Element definitions. You can also catch a glimpse at the various action methods Ferris provides for each of the mentioned object types. 
 
 ```Ruby
 module Ferris
