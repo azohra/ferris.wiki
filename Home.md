@@ -1,6 +1,6 @@
 Ferris is an abstraction layer built on top of Watir with the goal of providing massive power with minimal DSL. It is largely un-opinionated and can be used to build RegionObjects, PageObjects, and SiteObjects. Moreover, it can be used with just about any Ruby testing harness such as Minitest, RSpec, or Cucumber.
 
-Ferris owes its existence to [Watir Drops](https://github.com/titusfortner/watir_drops) and similarly aims to _provide structure and convenience methods without obfuscating or diluting the Watir API._ We largely diverge on the topics of SiteObjects and RegionObjects.
+Ferris owes its existence to [Watir Drops](https://github.com/titusfortner/watir_drops) and similarly aims to _provide structure and convenience methods without obfuscating or diluting the Watir API._ 
 
 **Contents:**
 * [Quick Start](https://github.com/automation-wizards/ferris/wiki/1-Quick-Start)
