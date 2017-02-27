@@ -44,7 +44,7 @@ expect(page.header).to be_present
 #### Plural Regions
 ```Ruby
 class MyPage < Ferris::Core
-  region(:faqs, MyFaqs) { browser.divs(id: 'faq') }
+  region(:faqs, MyFaqs) { browser.divs(class: 'faq') }
 end
 
 class MyFaqs < Ferris::Core
