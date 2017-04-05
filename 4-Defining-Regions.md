@@ -41,7 +41,7 @@ page.header.logout_btn.click  # Clicks element defined within the header region
 expect(page.header).to be_present
 ```
 
-#### Page Regions - They Will Change Your Life. Seriously. #TBUS, #LoblawDigital
+#### Page Regions - They Will Change Your Life. Seriously. #TBUS #LoblawDigital
 ```Ruby
 class MyPage < Ferris::Core
   region(:faqs, MyFaqs) { browser.divs(class: 'faq') }
