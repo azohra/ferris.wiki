@@ -34,7 +34,7 @@ end
 
 # Usage
 page = MyPage.new
-page.header.present?          # Checks the presence of the root element used to define the region
+page.header.present?          # Checks the presence of the element used to define the region
 page.header.logout_btn.click  # Clicks element defined within the header region
 
 # Cool RSpec usage
