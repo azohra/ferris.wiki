@@ -19,7 +19,7 @@ end
 This allows you to access different elements by passing in parameters along with the name of the element. So `Foo.new.foo(0)` will return the first div element that has a class 'foo', etc.
 
 ### Via Ferris Regions
-In this approach, you define a method called **region** which takes a name, class, and a block. The element/elements 
+In this approach, you define a method called **region** which takes a name, class, and a block.
 
 #### Singular Region
 ```Ruby
