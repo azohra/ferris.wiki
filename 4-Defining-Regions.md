@@ -56,7 +56,7 @@ class MyFaqs < Ferris::Core
   end
 
   def has_an_answer?
-    question.present?
+    answer.present?
   end
 end
 
