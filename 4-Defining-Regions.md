@@ -23,13 +23,13 @@ In this approach, you define a method called **region** which takes a name, clas
 
 #### Singular Region
 ```Ruby
+class MyPage < Ferris::Core
+  region(:header, MyHeader) { browser.div(id: 'head') }
+end
+
 class MyHeader < Ferris::Core
   element(:username) { root.div(id: 'user') }
   element(:logout_btn) { root.button(id: 'button') }
-end
-
-class MyPage < Ferris::Core
-  region(:header, MyHeader) { browser.div(id: 'head') }
 end
 
 # Usage
@@ -43,6 +43,10 @@ expect(page.header).to be_present
 
 #### Plural Regions
 ```Ruby
+class MyPage < Ferris::Core
+  region(:faqs, MyFaqs) { browser.divs(class: 'faq') }
+end
+
 class MyFaqs < Ferris::Core
   element(:question) { root.div(id: 'q') }
   element(:answer) { root.button(id: 'a') }
@@ -54,10 +58,6 @@ class MyFaqs < Ferris::Core
   def has_an_answer?
     question.present?
   end
-end
-
-class MyPage < Ferris::Core
-  region(:faqs, MyFaqs) { browser.divs(class: 'faq') }
 end
 
 # Usage
