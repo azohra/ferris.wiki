@@ -13,14 +13,12 @@ class HomePage < Ferris::Page
   partial_url { '/wiki/Main_Page' }
 end
 
-
 class ApplePage < Ferris::Page
   partial_url { '/wiki/Apple' }
   page_title { 'Apple - Wikipedia' }
 
   element(:article_heading) { browser.h1(id: 'firstHeading') }
 end
-
 
 class Header < Ferris::Region
   element(:search_term) { root.text_field(id: 'searchInput') }
