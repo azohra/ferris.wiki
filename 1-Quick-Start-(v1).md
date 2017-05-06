@@ -1,4 +1,6 @@
-Below is a real world example showing off SiteObjects, PageObjects, and RegionObjects, along with lots of Element definitions. You can also catch a glimpse at the various action methods Ferris provides for each of the mentioned object types. 
+Below is a real world example which describes a website under test. It invokes the concepts of SiteObjects, PageObjects, and RegionObjects, along with lots of element definitions. 
+
+You can also catch a glimpse at the various action methods Ferris provides for each of the mentioned object types. 
 
 ```Ruby
 module Ferris
