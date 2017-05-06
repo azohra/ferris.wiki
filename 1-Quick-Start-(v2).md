@@ -4,37 +4,31 @@ You can also catch a glimpse at the various action methods Ferris provides for e
 
 ```Ruby
 class Wikipedia < Ferris::Site
-  page(:home_page, Pages::Home)
-  page(:apple_page, Pages::Apple)
-  region(:header, Regions::Header) { browser.div(id: 'mw-head') }
+  page(:home_page, HomePage)
+  page(:apple_page, ApplePage)
+  region(:header, Header) { browser.div(id: 'mw-head') }
 end
 
-module Pages
-  class Home < Ferris::Page
-    partial_url { '/wiki/Main_Page' }
-  end
-end
-
-
-module Pages
-  class Apple < Ferris::Page
-    partial_url { '/wiki/Apple' }
-    page_title { 'Apple - Wikipedia' }
-
-    element(:article_heading) { browser.h1(id: 'firstHeading') }
-  end
+class HomePage < Ferris::Page
+  partial_url { '/wiki/Main_Page' }
 end
 
 
-module Regions
-  class Header < Ferris::Region
-    element(:search_term) { root.text_field(id: 'searchInput') }
-    element(:submit_btn)  { root.button(name: 'go') }
+class ApplePage < Ferris::Page
+  partial_url { '/wiki/Apple' }
+  page_title { 'Apple - Wikipedia' }
 
-    def search(input)
-      search_term.set input
-      submit_btn.click
-    end
+  element(:article_heading) { browser.h1(id: 'firstHeading') }
+end
+
+
+class Header < Ferris::Region
+  element(:search_term) { root.text_field(id: 'searchInput') }
+  element(:submit_btn)  { root.button(name: 'go') }
+
+  def search(input)
+    search_term.set input
+    submit_btn.click
   end
 end
 ```
