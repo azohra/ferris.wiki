@@ -1,48 +1,20 @@
-Site Example
+A Site is the core of your framework. It provides access to your Pages, Regions, and helper methods. Moreover, it grants a namespace for accessing all of these items with ease. The contents of a Site is laze-loaded ensuring you never have stale references.  
 
 ```Ruby
-module Ferris
-  module SiteObject
-    class Wikipedia
-      SiteObject.configure do
-        base_url('https://en.wikipedia.org')
+class Wikipedia < Ferris::Site
+  page(:home_page,  HomePage)
+  page(:apple_page, ApplePage)
 
-        page(:home_page, Pages::Home)
-        page(:apple_page, Pages::Apple)
+  region(:header, Header) { browser.div(id: 'mw-head') }
 
-        region(:header, Regions::Header) { browser.div(id: 'mw-head') }
-      end
-    end
+  elements(:every_button_ever) { browser.buttons }
+
+  def ensure_loaded
+    header.wait_until(&:present?)
   end
-end
 
-
-module Pages
-  class Home < Ferris::Core
-    partial_url { '/wiki/Main_Page' }
-  end
-end
-
-
-module Pages
-  class Apple < Ferris::Core
-    partial_url(required: true) { '/wiki/Apple' }
-    page_title(required: true) { 'Apple - Wikipedia' }
-
-    element(:article_heading, required: true) { browser.h1(id: 'firstHeading') }
-  end
-end
-
-
-module Regions
-  class Header < Ferris::Core
-    element(:search_term) { root.text_field(id: 'searchInput') }
-    element(:submit_btn)  { root.button(name: 'go') }
-
-    def search(input)
-      search_term.set input
-      submit_btn.click
-    end
-  end
+  def tell_me_a_joke
+    puts 'This is a joke. So funny.'
+  end 
 end
 ```
