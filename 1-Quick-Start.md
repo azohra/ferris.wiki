@@ -1,12 +1,16 @@
-Below is a real world example which describes a website under test. It invokes the concepts of SiteObjects, PageObjects, and RegionObjects, along with lots of element definitions. 
+While meta-programming underscores Ferris design, we use it primarily to link Sites to Pages & Regions, rather than to add DSL. Below is a real world example which describes a Wikipedia as if it were under test. It invokes a Ferris::Site, some Ferris::Page's, and a Ferris::Region. 
 
-You can also catch a glimpse at the various action methods Ferris provides for each of the mentioned object types. 
+
 
 ```Ruby
 class Wikipedia < Ferris::Site
-  page(:home_page, HomePage)
-  page(:apple_page, ApplePage)
-  region(:header, Header) { browser.div(id: 'mw-head') }
+  page(  :home_page,  HomePage)
+  page(  :apple_page, ApplePage)
+  region(:header,     Header)   { browser.div(id: 'mw-head') }
+
+  def ensure_loaded
+    header.wait_until(&:present?)
+  end
 end
 
 class HomePage < Ferris::Page
@@ -15,9 +19,13 @@ end
 
 class ApplePage < Ferris::Page
   partial_url { '/wiki/Apple' }
-  page_title { 'Apple - Wikipedia' }
+  title { 'Apple - Wikipedia' }
 
   element(:article_heading) { browser.h1(id: 'firstHeading') }
+  
+  def ensure_loaded
+    article_heading.wait_until(&:present?)
+  end
 end
 
 class Header < Ferris::Region
@@ -25,7 +33,7 @@ class Header < Ferris::Region
   element(:submit_btn)  { root.button(name: 'go') }
 
   def search(input)
-    search_term.set input
+    search_term.do! input
     submit_btn.click
   end
 end
@@ -52,19 +60,12 @@ describe 'Wikipedia' do
   it 'can search' do
     wikipedia.home_page.visit
     wikipedia.header.search('Apple')
-    expect(Ferris.browser.title).to eql 'Apple - Wikipedia'
+    expect(wikipedia.browser.title).to eql wikipedia.apple_page.title
   end
 
   it 'can check a region is present' do
     wikipedia.home_page.visit
-    expect(wikipedia.header.present?).to be_truthy
-  end
-
-  it 'can check a page is loaded' do
-    wikipedia.home_page.visit
-    wikipedia.header.search('Apple')
-    expect(wikipedia.apple_page.loaded?).to be_truthy
-  end
-  
+    expect(wikipedia.header).to be_present
+  end  
 end
 ```
