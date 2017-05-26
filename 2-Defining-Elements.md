@@ -1,6 +1,7 @@
-Defined elements always evaluate to one of the Watir Element classes, which means all valid HTML tags are supported just as in Watir.
+Ferris exposes 2 methods `element` and `elements`, to use for creating Watir elements. The methods both take a symbol and a block for input. We give you full access to the Watir API by exposing the Watir::Browser as `browser`.
+ 
 ```Ruby
-class Foo < Ferris::Core
+class Foo < Ferris::Page
   element(:foo) { browser.text_element(id: 'foo') }
 end
 ```
@@ -13,10 +14,10 @@ As a result, there are no default actions for any element defined in Ferris. You
 Another powerful feature is the ability to get a collection of elements by pluralizing the name of the element type.
 ```Ruby
 class Foo < Ferris::Core
-  element(:addresses) { browser.divs(id: 'address') }
+  elements(:bars) { browser.divs(class: 'bar') }
 end
 ```
 ```Ruby
-$ Foo.new.addresses.class
+$ Foo.new.bars.class
 => Watir::DivCollection
 ```
