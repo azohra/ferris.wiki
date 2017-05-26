@@ -1,4 +1,4 @@
-While meta-programming underscores Ferris design, we use it primarily to link Sites to Pages & Regions, rather than to add DSL. Below is a real world example which describes a Wikipedia as if it were under test. It invokes a Ferris::Site, some Ferris::Page's, and a Ferris::Region. 
+While meta-programming underscores Ferris design, we use it primarily to link Sites to Pages and Regions, rather than to add DSL. Below is a real world example which describes a Wikipedia as if it were under test. It invokes a Ferris::Site, a Ferris::Page, and a Ferris::Region. 
 
 
 
@@ -11,10 +11,6 @@ class Wikipedia < Ferris::Site
   def ensure_loaded
     header.wait_until(&:present?)
   end
-end
-
-class HomePage < Ferris::Page
-  partial_url { '/wiki/Main_Page' }
 end
 
 class ApplePage < Ferris::Page
@@ -55,16 +51,16 @@ end
 wikipedia_spec.rb
 ```Ruby
 describe 'Wikipedia' do
- let(:wikipedia) { Wikipedia.new(https://en.wikipedia.org') }
+ let(:wikipedia) { Wikipedia.new('https://en.wikipedia.org') }
 
   it 'can search' do
-    wikipedia.home_page.visit
+    wikipedia.visit
     wikipedia.header.search('Apple')
     expect(wikipedia.browser.title).to eql wikipedia.apple_page.title
   end
 
   it 'can check a region is present' do
-    wikipedia.home_page.visit
+    wikipedia.visit
     expect(wikipedia.header).to be_present
   end  
 end
