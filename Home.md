@@ -4,7 +4,7 @@ Ferris owes its existence to [Watir Drops](https://github.com/titusfortner/watir
 
 **Contents:**
 * [Quick Start](https://github.com/automation-wizards/ferris/wiki/1-Quick-Start)
-* [Defining Elements] (https://github.com/automation-wizards/ferris/wiki/2-Defining-Elements)
+* [Defining Elements](https://github.com/automation-wizards/ferris/wiki/2-Defining-Elements)
 * [Defining Sites](https://github.com//automation-wizards//ferris/wiki/3-Defining-Sites)
 * [Defining Regions](https://github.com//automation-wizards//ferris/wiki/4-Defining-Regions)
 * [Integrating with RSpec](https://github.com//automation-wizards//ferris/wiki/5-Integrating-with-RSpec)
